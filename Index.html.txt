@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProfitForge – From Prompt to Profit™</title>
+  <meta name="description" content="ProfitForge by GDF Innovations – the AI builder that creates money-making apps by default. Pre-order founder access and be first to build income-ready apps in minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0b0f14; --panel:#0f1720; --muted:#8ea0b5; --text:#e8f1ff;
+      --accent:#11cdef; --gold:#f6c259; --success:#14b8a6;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#070a0f 0%,var(--bg) 100%);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;position:sticky;top:0;background:rgba(11,15,20,.7);backdrop-filter:blur(8px);z-index:50}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+    .anvil{width:28px;height:28px;background:linear-gradient(135deg,var(--gold),#ffd27a);border-radius:6px;position:relative;box-shadow:0 0 22px rgba(246,194,89,.35)}
+    .anvil:after{content:"";position:absolute;right:-6px;top:-6px;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 18px rgba(17,205,239,.65)}
+    .badge{font-size:12px;padding:6px 10px;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:var(--muted)}
+    .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,var(--gold),#ffd27a);color:#0b0f14;font-weight:800;padding:14px 18px;border-radius:12px;border:0;cursor:pointer;transition:transform .08s ease}
+    .cta-btn:hover{transform:translateY(-1px)}
+    .ghost-btn{display:inline-flex;gap:8px;padding:12px 16px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:transparent}
+    .hero{padding:56px 0 24px;text-align:center}
+    .hero h1{font-size:clamp(28px,6vw,52px);line-height:1.06;margin:10px 0 12px;font-weight:900;letter-spacing:-.5px}
+    .hero p{color:var(--muted);font-size:clamp(14px,2.5vw,18px);margin:0 auto 22px;max-width:720px}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .panels{display:grid;grid-template-columns:1fr;gap:16px;margin:28px auto 0;max-width:980px}
+    @media(min-width:880px){.panels{grid-template-columns:1.5fr 1fr}}
+    .panel{background:linear-gradient(180deg,#0e1520,#0a1017);border:1px solid rgba(255,255,255,.06);padding:20px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .mock{height:360px;border-radius:12px;background:radial-gradient(1200px 200px at 80% -30%,rgba(17,205,239,.15),transparent 60%),linear-gradient(180deg,#0c131c,#0b0f14);border:1px solid rgba(255,255,255,.08);padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+    .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#e6faff;background:#0a0f14;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px;height:170px;overflow:auto}
+    .section{padding:56px 0}
+    .section h2{font-size:clamp(22px,4vw,34px);margin:0 0 12px}
+    .grid-3{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:860px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+    .card{background:linear-gradient(180deg,#101722,#0a1017);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .muted{color:var(--muted)}
+    .pricing{display:grid;grid-template-columns:1fr;gap:16px;max-width:980px;margin:0 auto}
+    @media(min-width:860px){.pricing{grid-template-columns:repeat(3,1fr)}}
+    .price-card{background:linear-gradient(180deg,#0f1720,#0b1016);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+    .price-card.best:before{content:"Founder favorite";position:absolute;top:12px;right:-42px;transform:rotate(40deg);background:var(--gold);color:#111;font-weight:800;font-size:12px;padding:4px 60px}
+    .price{font-size:40px;font-weight:900;letter-spacing:-.5px}
+    .pill{display:inline-block;font-size:12px;color:#111;background:var(--gold);padding:6px 10px;border-radius:999px;font-weight:800}
+    ul{list-style:none;padding:0;margin:14px 0 0}
+    li{display:flex;gap:8px;align-items:flex-start;margin:8px 0;color:var(--muted)}
+    .check{color:var(--success);font-weight:800}
+    .faq{max-width:980px;margin:0 auto}
+    details{background:linear-gradient(180deg,#0d141d,#0a0f15);border:1px solid rgba(255,255,255,.08);padding:16px;border-radius:12px;margin-bottom:12px}
+    summary{cursor:pointer;font-weight:700}
+    .footer{padding:40px 0;color:#93a4b7;font-size:14px;text-align:center;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
+    .form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    input[type="email"],input[type="text"]{background:#0a0f14;color:var(--text);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;min-width:240px}
+    .tiny{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+<header class="container nav">
+  <div class="brand"><div class="anvil" aria-hidden="true"></div><span>ProfitForge</span><span class="badge">by GDF Innovations</span></div>
+  <div class="badge">From Prompt to Profit™</div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Founder Pre-Sale • Limited spots</div>
+    <h1>Build <span style="color:var(--gold)">income-ready apps</span> in minutes — not months.</h1>
+    <p>ProfitForge is the AI builder that creates <strong>money-making apps by default</strong>. Type a prompt → get a deployed web app with <em>affiliate links, ads, or subscriptions</em> already wired in. Optional: generate <strong>auto-trader</strong> bots for crypto/stock <b>paper-trading</b> with a single toggle.</p>
+    <div class="actions">
+      <a class="cta-btn" href="#pricing">Get Founder Access</a>
+      <a class="ghost-btn" href="#how">See how it works →</a>
+    </div>
+    <p class="tiny" style="margin-top:10px">No code required. Early supporters lock lifetime pricing.</p>
+  </section>
+
+  <!-- DEMO / WAITLIST -->
+  <section class="panels">
+    <div class="panel">
+      <div class="mock">
+        <div>
+          <div class="badge">Live preview</div>
+          <h3 style="margin:10px 0 8px">Prompt → App (demo)</h3>
+          <div class="code">
+<pre><code>// Example prompt
+"Build me an affiliate app that reviews budget phones
+and earns from Amazon links. Include search + compare.
+Deploy to web."
+
+→ Output (auto-generated):
+• Next.js web app + landing page
+• Product cards + price compare
+• Amazon affiliate IDs pre-wired
+• Deploy via Vercel (auto)
+• Analytics dashboard (clicks / CTR)
+</code></pre>
+          </div>
+        </div>
+        <!-- REAL WAITLIST BUTTON -->
+        <div class="form">
+          <!-- 🔗 Replace the URL below with your Google Form link -->
+          <button class="cta-btn" onclick="window.location.href='https://forms.gle/PASTE_YOUR_FORM_ID_HERE'">
+            Join the waitlist
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 8px">What makes ProfitForge different?</h3>
+      <ul>
+        <li><span class="check">✔</span> <strong>Money-first templates:</strong> Affiliate, ads, subscriptions baked in.</li>
+        <li><span class="check">✔</span> <strong>One-prompt, multi-output:</strong> Web now; mobile via Expo toggle.</li>
+        <li><span class="check">✔</span> <strong>Auto-Trader option:</strong> Generate crypto/stock bots in <b>paper-trade</b> mode first.</li>
+        <li><span class="check">✔</span> <strong>Deploy in one click:</strong> Vercel integration for instant hosting.</li>
+        <li><span class="check">✔</span> <strong>Simple analytics:</strong> See clicks, CTR, and conversions in-app.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="section">
+    <h2>How it works</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1) Describe your idea</h3>
+        <p class="muted">Type a plain-English prompt. Pick a monetization mode: affiliate, ads, or subscriptions.</p>
+      </div>
+      <div class="card">
+        <h3>2) Generate & preview</h3>
+        <p class="muted">ProfitForge scaffolds your app, wires revenue, and spins up a live preview. No code needed.</p>
+      </div>
+      <div class="card">
+        <h3>3) Deploy & earn</h3>
+        <p class="muted">Publish with one click. Share the link. Track clicks/sales in your dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section">
+    <h2>Founder pricing (limited)</h2>
+    <div class="pricing">
+      <div class="price-card">
+        <span class="pill">Starter</span>
+        <div class="price">$29</div>
+        <div class="muted">3 months access • pre-sale</div>
+        <ul>
+          <li><span class="check">✔</span> Prompt → web app</li>
+          <li><span class="check">✔</span> 1 monetization mode</li>
+          <li><span class="check">✔</span> 1-click deploy</li>
+        </ul>
+        <br />
+        <!-- 🔗 Replace with your Stripe Checkout link -->
+        <a class="cta-btn" href="https://buy.stripe.com/STARTER_LINK_PLACEHOLDER">Get Starter</a>
+      </div>
+
+      <div class="price-card best">
+        <span class="pill">Founder Pass</span>
+        <div class="price">$99</div>
+        <div class="muted">1 year access • best value</div>
+        <ul>
+          <li><span class="check">✔</span> All Starter features</li>
+          <li><span class="check">✔</span> All monetization modes</li>
+          <li><span class="check">✔</span> Early Auto-Trader (paper-trade)</li>
+          <li><span class="check">✔</span> Priority support</li>
+        </ul>
+        <br />
+        <!-- 🔗 Replace with your Stripe Checkout link -->
+        <a class="cta-btn" href="https://buy.stripe.com/FOUNDER_LINK_PLACEHOLDER">Get Founder Pass</a>
+      </div>
+
+      <div class="price-card">
+        <span class="pill">Lifetime</span>
+        <div class="price">$197</div>
+        <div class="muted">Lifetime access • limited seats</div>
+        <ul>
+          <li><span class="check">✔</span> Everything in Founder</li>
+          <li><span class="check">✔</span> Future mobile outputs</li>
+          <li><span class="check">✔</span> Marketplace seller perks</li>
+        </ul>
+        <br />
+        <!-- 🔗 Replace with your Stripe Checkout link -->
+        <a class="cta-btn" href="https://buy.stripe.com/LIFETIME_LINK_PLACEHOLDER">Get Lifetime</a>
+      </div>
+    </div>
+    <p class="tiny" style="text-align:center;margin-top:12px">Refunds honored during pre-sale if MVP isn’t delivered. Not financial advice. Trading features launch in paper-trade mode first.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Is ProfitForge only for developers?</summary>
+        <p class="muted">No. It’s designed for entrepreneurs and creators. If you can describe your idea, you can generate and deploy an app.</p>
+      </details>
+      <details>
+        <summary>Do I need a computer?</summary>
+        <p class="muted">You can start on a phone using cloud hosting and deploy to the web. A basic computer helps later for native mobile builds and store submissions.</p>
+      </details>
+      <details>
+        <summary>How do trading features work?</summary>
+        <p class="muted">We ship paper-trading templates first (no real funds). Live trading will include strong risk warnings and API key controls. You remain responsible for your use.</p>
+      </details>
+      <details>
+        <summary>When will I get access?</summary>
+        <p class="muted">Founder pre-sale backers get early access as the MVP rolls out. You’ll receive status updates by email.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="footer">
+    © <span id="y"></span> GDF Innovations • ProfitForge — From Prompt to Profit™ ·
+    <!-- 🔗 Replace with your real email -->
+    <a href="mailto:founder@profitforge.ai">Contact</a>
+  </section>
+</main>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
